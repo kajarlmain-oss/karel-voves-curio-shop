@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as KatalogyRouteImport } from './routes/katalogy'
+import { Route as KomisniProdejRouteImport } from './routes/komisni-prodej'
+import { Route as KontaktRouteImport } from './routes/kontakt'
+import { Route as NovinkyRouteImport } from './routes/novinky'
+import { Route as PuskarstviRouteImport } from './routes/puskarstvi'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KatalogyRoute = KatalogyRouteImport.update({
+  id: '/katalogy',
+  path: '/katalogy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KomisniProdejRoute = KomisniProdejRouteImport.update({
+  id: '/komisni-prodej',
+  path: '/komisni-prodej',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontaktRoute = KontaktRouteImport.update({
+  id: '/kontakt',
+  path: '/kontakt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NovinkyRoute = NovinkyRouteImport.update({
+  id: '/novinky',
+  path: '/novinky',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PuskarstviRoute = PuskarstviRouteImport.update({
+  id: '/puskarstvi',
+  path: '/puskarstvi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/katalogy': typeof KatalogyRoute
+  '/komisni-prodej': typeof KomisniProdejRoute
+  '/kontakt': typeof KontaktRoute
+  '/novinky': typeof NovinkyRoute
+  '/puskarstvi': typeof PuskarstviRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/katalogy': typeof KatalogyRoute
+  '/komisni-prodej': typeof KomisniProdejRoute
+  '/kontakt': typeof KontaktRoute
+  '/novinky': typeof NovinkyRoute
+  '/puskarstvi': typeof PuskarstviRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/katalogy': typeof KatalogyRoute
+  '/komisni-prodej': typeof KomisniProdejRoute
+  '/kontakt': typeof KontaktRoute
+  '/novinky': typeof NovinkyRoute
+  '/puskarstvi': typeof PuskarstviRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/katalogy'
+    | '/komisni-prodej'
+    | '/kontakt'
+    | '/novinky'
+    | '/puskarstvi'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/katalogy'
+    | '/komisni-prodej'
+    | '/kontakt'
+    | '/novinky'
+    | '/puskarstvi'
+  id:
+    | '__root__'
+    | '/'
+    | '/katalogy'
+    | '/komisni-prodej'
+    | '/kontakt'
+    | '/novinky'
+    | '/puskarstvi'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  KatalogyRoute: typeof KatalogyRoute
+  KomisniProdejRoute: typeof KomisniProdejRoute
+  KontaktRoute: typeof KontaktRoute
+  NovinkyRoute: typeof NovinkyRoute
+  PuskarstviRoute: typeof PuskarstviRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/katalogy': {
+      id: '/katalogy'
+      path: '/katalogy'
+      fullPath: '/katalogy'
+      preLoaderRoute: typeof KatalogyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/komisni-prodej': {
+      id: '/komisni-prodej'
+      path: '/komisni-prodej'
+      fullPath: '/komisni-prodej'
+      preLoaderRoute: typeof KomisniProdejRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontakt': {
+      id: '/kontakt'
+      path: '/kontakt'
+      fullPath: '/kontakt'
+      preLoaderRoute: typeof KontaktRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/novinky': {
+      id: '/novinky'
+      path: '/novinky'
+      fullPath: '/novinky'
+      preLoaderRoute: typeof NovinkyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/puskarstvi': {
+      id: '/puskarstvi'
+      path: '/puskarstvi'
+      fullPath: '/puskarstvi'
+      preLoaderRoute: typeof PuskarstviRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  KatalogyRoute: KatalogyRoute,
+  KomisniProdejRoute: KomisniProdejRoute,
+  KontaktRoute: KontaktRoute,
+  NovinkyRoute: NovinkyRoute,
+  PuskarstviRoute: PuskarstviRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

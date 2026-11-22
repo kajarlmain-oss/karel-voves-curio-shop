@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Shop facts (hours, phones, addresses, services, closed days) live only in `src/lib/shop.ts`; consignment listings in `src/lib/consignment.ts` — pages read from there so details never drift between pages.
+- Open/closed status is computed in Europe/Prague time and rendered client-side only (useEffect) to avoid SSR hydration mismatches.
+- Site photos are CDN assets (`src/assets/photos/*.asset.json`); no e-shop/cart by design — contact happens by phone, e-mail (mailto form) or WhatsApp.
