@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { HOURS_DISPLAY, SHOP } from "@/lib/shop";
 import { Logo } from "./Logo";
-import { NAV } from "./SiteHeader";
+import { NAV } from "./nav";
 
 export function SiteFooter() {
   return (

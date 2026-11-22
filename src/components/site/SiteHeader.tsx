@@ -5,15 +5,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { Button } from "@/components/ui/button";
 import { SHOP } from "@/lib/shop";
 import { Logo } from "./Logo";
-
-export const NAV = [
-  { to: "/", label: "Úvod" },
-  { to: "/komisni-prodej", label: "Komisní prodej" },
-  { to: "/puskarstvi", label: "Puškařství" },
-  { to: "/novinky", label: "Novinky" },
-  { to: "/katalogy", label: "Katalogy" },
-  { to: "/kontakt", label: "Kontakt" },
-] as const;
+import { NAV } from "./nav";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
