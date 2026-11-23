@@ -11,7 +11,6 @@ import vchod from "@/assets/photos/prodejna-vchod.jpg.asset.json";
 import pult from "@/assets/photos/prodejna-pult.jpg.asset.json";
 import zbrane from "@/assets/photos/prodejna-zbrane.jpg.asset.json";
 import obleceni from "@/assets/photos/prodejna-obleceni.jpg.asset.json";
-import czub from "@/assets/photos/czub-silver-partner.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +33,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const BRANDS = ["Česká zbrojovka", "Glock", "Sellier & Bellot", "Meopta", "Aimpoint", "Ruger", "B&T", "Fobus"];
+const BRANDS = ["Glock", "Sellier & Bellot", "Meopta", "Aimpoint", "Ruger", "B&T", "Fobus"];
 
 function Index() {
   return (
@@ -45,15 +44,18 @@ function Index() {
         <div className="bg-hero-overlay absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 pb-16 pt-24 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:pb-24 lg:pt-40">
           <div>
-            <OpenStatusBadge className="animate-rise" />
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="eyebrow animate-rise rounded-full border border-brass/40 px-3 py-1 text-brass">35 let tradice · od roku 1991</span>
+              <OpenStatusBadge className="animate-rise" />
+            </div>
             <h1 className="mt-6 animate-rise text-5xl font-medium leading-[1.02] [animation-delay:80ms] sm:text-6xl lg:text-7xl">
               Vše pro lov, střelbu
               <br />
               <em className="font-normal text-brass">a pobyt v přírodě.</em>
             </h1>
             <p className="mt-6 max-w-xl animate-rise text-lg leading-relaxed text-forest-foreground/80 [animation-delay:160ms]">
-              Prodejna loveckých potřeb a puškařská dílna v Karlových Varech. Zbraně, střelivo, oblečení,
-              nože i odborný servis – s osobní radou, kterou na internetu nenajdete.
+              Už 35 let jsme v Karlových Varech jistotou pro myslivce i sportovní střelce. Prodejna, puškařská
+              dílna, komisní prodej a soudní znalectví – vše na jednom místě.
             </p>
             <div className="mt-8 flex animate-rise flex-wrap gap-3 [animation-delay:240ms]">
               <Button asChild variant="brass" size="xl">
@@ -91,8 +93,8 @@ function Index() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-primary">Co u nás najdete</p>
-            <h2 className="mt-3 max-w-xl text-4xl font-medium leading-tight sm:text-5xl">Sortiment a služby pod jednou střechou</h2>
+            <p className="eyebrow text-primary">Co všechno umíme</p>
+            <h2 className="mt-3 max-w-xl text-4xl font-medium leading-tight sm:text-5xl">Šest služeb, 35 let zkušeností</h2>
           </div>
           <p className="max-w-sm text-muted-foreground">
             Od prvního zbrojního průkazu po servis vaší oblíbené kulovnice – poradíme, prodáme, opravíme.
@@ -135,7 +137,7 @@ function Index() {
               </li>
               <li className="flex gap-3">
                 <BadgeCheck className="mt-0.5 size-5 shrink-0 text-primary" />
-                <span><strong>Obchodní a servisní partner</strong> České zbrojovky Uherský Brod.</span>
+                <span><strong>35 let na trhu</strong> – rodinná firma s tradicí a osobním přístupem.</span>
               </li>
             </ul>
           </div>
@@ -171,12 +173,9 @@ function Index() {
       {/* Partners */}
       <section className="border-y bg-card">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[auto_1fr]">
-          <a href="https://www.czub.cz/" target="_blank" rel="noreferrer" className="flex items-center gap-4">
-            <img src={czub.url} alt="Česká zbrojovka – Silver partner" loading="lazy" className="size-24 object-contain" />
-            <span className="max-w-[12rem] text-sm text-muted-foreground">
-              Oficiální <strong className="text-foreground">Silver partner</strong> České zbrojovky Uherský Brod
-            </span>
-          </a>
+          <p className="max-w-[16rem] text-sm text-muted-foreground">
+            Spolupracujeme s <strong className="text-foreground">největšími obchodními partnery</strong> v ČR i v zahraničí
+          </p>
           <ul className="flex flex-wrap items-center gap-x-8 gap-y-3 md:justify-end">
             {BRANDS.map((b) => (
               <li key={b} className="font-display text-xl text-muted-foreground transition-colors hover:text-foreground">

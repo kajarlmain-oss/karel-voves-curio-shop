@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as KatalogyRouteImport } from './routes/katalogy'
 import { Route as KomisniProdejRouteImport } from './routes/komisni-prodej'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as NovinkyRouteImport } from './routes/novinky'
@@ -19,11 +18,6 @@ import { Route as PuskarstviRouteImport } from './routes/puskarstvi'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KatalogyRoute = KatalogyRouteImport.update({
-  id: '/katalogy',
-  path: '/katalogy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KomisniProdejRoute = KomisniProdejRouteImport.update({
@@ -49,7 +43,6 @@ const PuskarstviRoute = PuskarstviRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/katalogy': typeof KatalogyRoute
   '/komisni-prodej': typeof KomisniProdejRoute
   '/kontakt': typeof KontaktRoute
   '/novinky': typeof NovinkyRoute
@@ -57,7 +50,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/katalogy': typeof KatalogyRoute
   '/komisni-prodej': typeof KomisniProdejRoute
   '/kontakt': typeof KontaktRoute
   '/novinky': typeof NovinkyRoute
@@ -66,7 +58,6 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/katalogy': typeof KatalogyRoute
   '/komisni-prodej': typeof KomisniProdejRoute
   '/kontakt': typeof KontaktRoute
   '/novinky': typeof NovinkyRoute
@@ -74,25 +65,12 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/katalogy'
-    | '/komisni-prodej'
-    | '/kontakt'
-    | '/novinky'
-    | '/puskarstvi'
+  fullPaths: '/' | '/komisni-prodej' | '/kontakt' | '/novinky' | '/puskarstvi'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/katalogy'
-    | '/komisni-prodej'
-    | '/kontakt'
-    | '/novinky'
-    | '/puskarstvi'
+  to: '/' | '/komisni-prodej' | '/kontakt' | '/novinky' | '/puskarstvi'
   id:
     | '__root__'
     | '/'
-    | '/katalogy'
     | '/komisni-prodej'
     | '/kontakt'
     | '/novinky'
@@ -101,7 +79,6 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  KatalogyRoute: typeof KatalogyRoute
   KomisniProdejRoute: typeof KomisniProdejRoute
   KontaktRoute: typeof KontaktRoute
   NovinkyRoute: typeof NovinkyRoute
@@ -115,13 +92,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/katalogy': {
-      id: '/katalogy'
-      path: '/katalogy'
-      fullPath: '/katalogy'
-      preLoaderRoute: typeof KatalogyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/komisni-prodej': {
@@ -157,7 +127,6 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  KatalogyRoute: KatalogyRoute,
   KomisniProdejRoute: KomisniProdejRoute,
   KontaktRoute: KontaktRoute,
   NovinkyRoute: NovinkyRoute,
