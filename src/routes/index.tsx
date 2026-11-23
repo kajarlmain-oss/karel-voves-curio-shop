@@ -3,9 +3,7 @@ import { ArrowRight, BadgeCheck, CreditCard, MapPin, Phone, Store } from "lucide
 import { Button } from "@/components/ui/button";
 import { OpenStatusBadge } from "@/components/site/OpenStatusBadge";
 import { ServiceIcon } from "@/components/site/ServiceIcon";
-import { ConsignmentCard } from "@/components/site/ConsignmentCard";
 import { HOURS_DISPLAY, SERVICES, SHOP } from "@/lib/shop";
-import { CONSIGNMENT_ITEMS } from "@/lib/consignment";
 import hero from "@/assets/hero-forest.jpg";
 import vchod from "@/assets/photos/prodejna-vchod.jpg.asset.json";
 import pult from "@/assets/photos/prodejna-pult.jpg.asset.json";
@@ -147,26 +145,6 @@ function Index() {
             <img src={obleceni.url} alt="Lovecké oblečení a klobouky v prodejně" loading="lazy" className="col-span-2 row-span-3 size-full rounded-xl object-cover shadow-card" />
             <img src={pult.url} alt="Prodejní pult s optikou a pouzdry na zbraně" loading="lazy" className="col-span-4 row-span-2 size-full rounded-xl object-cover shadow-card" />
           </div>
-        </div>
-      </section>
-
-      {/* Consignment teaser */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="eyebrow text-primary">Komisní prodej</p>
-            <h2 className="mt-3 text-4xl font-medium leading-tight sm:text-5xl">Aktuálně v nabídce</h2>
-          </div>
-          <Button asChild variant="outline" size="lg">
-            <Link to="/komisni-prodej">
-              Celá nabídka ({CONSIGNMENT_ITEMS.length}) <ArrowRight />
-            </Link>
-          </Button>
-        </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CONSIGNMENT_ITEMS.slice(0, 3).map((item) => (
-            <ConsignmentCard key={item.id} item={item} />
-          ))}
         </div>
       </section>
 
