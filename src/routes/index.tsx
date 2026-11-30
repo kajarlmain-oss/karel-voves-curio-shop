@@ -5,10 +5,12 @@ import { OpenStatusBadge } from "@/components/site/OpenStatusBadge";
 import { ServiceIcon } from "@/components/site/ServiceIcon";
 import { HOURS_DISPLAY, SERVICES, SHOP } from "@/lib/shop";
 import hero from "@/assets/hero-forest.jpg";
-import vchod from "@/assets/photos/prodejna-vchod.jpg.asset.json";
-import pult from "@/assets/photos/prodejna-pult.jpg.asset.json";
-import zbrane from "@/assets/photos/prodejna-zbrane.jpg.asset.json";
-import obleceni from "@/assets/photos/prodejna-obleceni.jpg.asset.json";
+import obleceni from "@/assets/photos/prodejna-lovecke-obleceni.webp.asset.json";
+import optika from "@/assets/photos/prodejna-optika-noze.webp.asset.json";
+import sortiment from "@/assets/photos/prodejna-sortiment.webp.asset.json";
+import vitriny from "@/assets/photos/prodejna-vitriny.webp.asset.json";
+import strelivo from "@/assets/photos/prodejna-strelivo.webp.asset.json";
+import interier from "@/assets/photos/prodejna-interier.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,6 +34,15 @@ export const Route = createFileRoute("/")({
 });
 
 const BRANDS = ["Glock", "Sellier & Bellot", "Meopta", "Aimpoint", "Ruger", "B&T", "Fobus"];
+
+const SHOP_PHOTOS = [
+  { asset: obleceni, alt: "Lovecké oblečení, klobouky a brašny v prodejně" },
+  { asset: optika, alt: "Optika, dalekohledy a nože v prodejně" },
+  { asset: interier, alt: "Pohled do prodejny s oblečením a vitrínami" },
+  { asset: vitriny, alt: "Prodejní vitríny s doplňky pro lov a střelbu" },
+  { asset: strelivo, alt: "Police se střelivem v prodejně" },
+  { asset: sortiment, alt: "Pohled na sortiment a police v prodejně" },
+];
 
 function Index() {
   return (
@@ -116,8 +127,8 @@ function Index() {
 
       {/* Shop photos */}
       <section className="bg-secondary/50">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:py-28">
-          <div>
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+          <div className="max-w-3xl">
             <p className="eyebrow text-primary">Naše prodejna</p>
             <h2 className="mt-3 text-4xl font-medium leading-tight sm:text-5xl">Přijďte si zboží osahat</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
@@ -139,11 +150,10 @@ function Index() {
               </li>
             </ul>
           </div>
-          <div className="grid grid-cols-6 grid-rows-[repeat(6,minmax(0,1fr))] gap-3 aspect-[5/4]">
-            <img src={zbrane.url} alt="Stěna s loveckými zbraněmi v prodejně" loading="lazy" className="col-span-4 row-span-4 size-full rounded-xl object-cover shadow-card" />
-            <img src={vchod.url} alt="Vchod do prodejny se zelenými dveřmi" loading="lazy" className="col-span-2 row-span-3 size-full rounded-xl object-cover shadow-card" />
-            <img src={obleceni.url} alt="Lovecké oblečení a klobouky v prodejně" loading="lazy" className="col-span-2 row-span-3 size-full rounded-xl object-cover shadow-card" />
-            <img src={pult.url} alt="Prodejní pult s optikou a pouzdry na zbraně" loading="lazy" className="col-span-4 row-span-2 size-full rounded-xl object-cover shadow-card" />
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+            {SHOP_PHOTOS.map((photo) => (
+              <img key={photo.asset.asset_id} src={photo.asset.url} alt={photo.alt} loading="lazy" width={900} height={1600} className="aspect-[9/16] w-full rounded-lg object-cover shadow-card" />
+            ))}
           </div>
         </div>
       </section>

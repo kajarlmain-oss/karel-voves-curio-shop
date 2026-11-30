@@ -2,7 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Cog, FileCheck2, Hammer, ScrollText, Target, Wrench } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
-import zbrane from "@/assets/photos/prodejna-zbrane.jpg.asset.json";
+import zbrane from "@/assets/photos/puskarstvi-dlouhe-zbrane.webp.asset.json";
+import detail from "@/assets/photos/puskarstvi-zbrane-detail.webp.asset.json";
+import soustruh from "@/assets/photos/dilna-soustruh.webp.asset.json";
+import stul from "@/assets/photos/dilna-pracovni-stul.webp.asset.json";
 
 export const Route = createFileRoute("/puskarstvi")({
   head: () => ({
@@ -51,9 +54,12 @@ function WorkshopPage() {
             </div>
           ))}
         </div>
-        <figure className="overflow-hidden rounded-2xl shadow-lift">
-          <img src={zbrane.url} alt="Lovecké kulovnice v prodejně" loading="lazy" className="aspect-[4/5] w-full object-cover" />
-        </figure>
+        <div className="grid grid-cols-2 gap-3 sm:gap-5">
+          <img src={zbrane.url} alt="Dlouhé zbraně u puškařství" loading="lazy" width={900} height={1600} className="aspect-[9/16] w-full rounded-lg object-cover shadow-card" />
+          <img src={detail.url} alt="Detail stojanu s dlouhými zbraněmi" loading="lazy" width={900} height={1600} className="aspect-[9/16] w-full rounded-lg object-cover shadow-card" />
+          <img src={soustruh.url} alt="Soustruh a další stroje v naší puškařské dílně" loading="lazy" width={900} height={1600} className="aspect-[9/16] w-full rounded-lg object-cover shadow-card" />
+          <img src={stul.url} alt="Pracovní stůl a nářadí v naší puškařské dílně" loading="lazy" width={900} height={1600} className="aspect-[9/16] w-full rounded-lg object-cover shadow-card" />
+        </div>
       </section>
 
       <section className="bg-forest bg-contours text-forest-foreground">
