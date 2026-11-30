@@ -41,8 +41,15 @@ function ConsignmentPage() {
             Seženeme, objednáme a prodáme cokoliv na přání zákazníka
           </h2>
           <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-            Spolupracujeme s největšími obchodními partnery v ČR i v zahraničí – např. Glock, Sellier &amp; Bellot
-            a dalšími. Stačí nám říct, co potřebujete.
+            Spolupracujeme s největšími obchodními partnery v ČR i v zahraničí – například Glock,
+            Sellier &amp; Bellot, Meopta, Aimpoint, Ruger, B&amp;T, Fobus a dalšími.
+          </p>
+          <p className="mt-6 max-w-3xl text-xl font-semibold text-primary">
+            Jsme schopni sehnat, objednat a prodat cokoliv na přání zákazníka.
+          </p>
+          <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
+            Zbraně, střelivo, optiku, lovecké vybavení i příslušenství – stačí nám říct, co hledáte.
+            Nemusíte se omezovat na to, co je právě v prodejně; rádi pro vás zajistíme i zboží na objednávku.
           </p>
         </div>
       </section>
