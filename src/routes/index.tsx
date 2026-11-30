@@ -10,7 +10,6 @@ import optika from "@/assets/photos/prodejna-optika-noze.webp.asset.json";
 import sortiment from "@/assets/photos/prodejna-sortiment.webp.asset.json";
 import vitriny from "@/assets/photos/prodejna-vitriny.webp.asset.json";
 import strelivo from "@/assets/photos/prodejna-strelivo.webp.asset.json";
-import interier from "@/assets/photos/prodejna-interier.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,7 +37,6 @@ const BRANDS = ["Glock", "Sellier & Bellot", "Meopta", "Aimpoint", "Ruger", "B&T
 const SHOP_PHOTOS = [
   { asset: obleceni, alt: "Lovecké oblečení, klobouky a brašny v prodejně" },
   { asset: optika, alt: "Optika, dalekohledy a nože v prodejně" },
-  { asset: interier, alt: "Pohled do prodejny s oblečením a vitrínami" },
   { asset: vitriny, alt: "Prodejní vitríny s doplňky pro lov a střelbu" },
   { asset: strelivo, alt: "Police se střelivem v prodejně" },
   { asset: sortiment, alt: "Pohled na sortiment a police v prodejně" },
